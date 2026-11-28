@@ -1,4 +1,7 @@
 <title>Olio Nuovo Bottle</title>
+<script>if(new URLSearchParams(location.search).has("embed"))document.documentElement.classList.add("embed")</script>
+<style>/* ?embed: just the bottle, no title, buttons, arrows or hint (for portfolio pages) */.embed header,.embed .bar,.embed .hint,.embed .turn,.embed .allp{display:none!important}.embed .stage{padding:0!important;grid-template-rows:1fr!important}.embed canvas{touch-action:pan-y}</style>
+
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Montserrat:wght@500;600&display=swap">
 <style>
@@ -230,7 +233,7 @@ cv.addEventListener('pointermove',e=>{ if(!pts.has(e.pointerId)) return; pts.set
 function panScale(){ return (H*1.12*zoom)/Math.max(1,view.clientHeight); }
 const up=e=>{pts.delete(e.pointerId); const r=[...pts.values()][0]; if(r){lastX=r.x; lastY=r.y;}};
 cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
-cv.addEventListener('wheel',e=>{e.preventDefault(); stopTour();
+cv.addEventListener('wheel',e=>{if(document.documentElement.classList.contains('embed')&&!e.ctrlKey&&Math.abs(e.deltaY)>=Math.abs(e.deltaX))return; e.preventDefault(); stopTour();
   if(!e.ctrlKey && Math.abs(e.deltaX)>Math.abs(e.deltaY)){ yaw-=e.deltaX*0.006; /* natural: push left, bottle turns left */ vel=0; target.yaw=null; spinning=false; spinBtn.setAttribute('aria-pressed','false'); }
   else zoom=THREE.MathUtils.clamp(zoom*Math.exp(e.deltaY*(e.ctrlKey?0.01:0.001)),0.45,1.4);
   hideHint();},{passive:false});
