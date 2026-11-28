@@ -1,6 +1,6 @@
 <title>Olio Nuovo Bottle</title>
 <script>if(new URLSearchParams(location.search).has("embed"))document.documentElement.classList.add("embed")</script>
-<style>/* ?embed: just the bottle, no title, buttons, arrows or hint (for portfolio pages) */.embed header,.embed .bar,.embed .hint,.embed .turn,.embed .allp{display:none!important}.embed .stage{padding:0!important;grid-template-rows:1fr!important}</style>
+<style>/* ?embed: just the bottle, no title, buttons, arrows or hint (for portfolio pages) */html.embed{height:100%!important}.embed header,.embed .bar,.embed .hint,.embed .turn,.embed .allp{display:none!important}.embed .stage{padding:0!important;grid-template-rows:1fr!important}</style>
 
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Montserrat:wght@500;600&display=swap">
@@ -229,7 +229,7 @@ cv.addEventListener('pointermove',e=>{ if(!pts.has(e.pointerId)) return; pts.set
   const dx=e.clientX-lastX, dy=e.clientY-lastY; lastX=e.clientX; lastY=e.clientY;
   vel = -dx*0.008; yaw += vel;
   // zoomed in: dragging up and down moves along the bottle; at full view it tilts
-  if(zoom<0.92) panY += dy*panScale(); else pitch=THREE.MathUtils.clamp(pitch+dy*0.005,-0.25,0.6); });
+  if(zoom<0.92) panY += dy*panScale(); else pitch=THREE.MathUtils.clamp(pitch+dy*0.008,-0.25,0.6); });
 function panScale(){ return (H*1.12*zoom)/Math.max(1,view.clientHeight); }
 const up=e=>{pts.delete(e.pointerId); const r=[...pts.values()][0]; if(r){lastX=r.x; lastY=r.y;}};
 cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
