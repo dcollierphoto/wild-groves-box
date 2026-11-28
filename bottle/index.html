@@ -7,7 +7,7 @@
 <style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 <title>Olio Nuovo Bottle</title>
 <script>if(new URLSearchParams(location.search).has("embed"))document.documentElement.classList.add("embed")</script>
-<style>/* ?embed: just the bottle, no title, buttons, arrows or hint (for portfolio pages) */html.embed{height:100%!important}.embed header,.embed .bar,.embed .hint,.embed .turn,.embed .allp{display:none!important}.embed .stage{padding:0!important;grid-template-rows:1fr!important}</style>
+<style>/* ?embed: just the bottle, no title, buttons, arrows or hint (for portfolio pages) */html.embed,html.embed body{height:100%!important;overflow:hidden}.embed header,.embed .bar,.embed .hint,.embed .turn,.embed .allp{display:none!important}.embed .stage{padding:0!important;grid-template-rows:1fr!important}</style>
 
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Montserrat:wght@500;600&display=swap">
@@ -214,8 +214,13 @@ const H = 1666*PX, CY = H*0.5;
 let yaw=0, pitch=0.08, dist=34, vel=0, spinning=new URLSearchParams(location.search).has('spin'), foil=false, t0=performance.now(), idle=0;
 const target={yaw:null};
 const spinBtn=document.getElementById('spin'); spinBtn.setAttribute('aria-pressed',String(spinning));
+let placedW=0;
 function place(){
-  const w=view.clientWidth, h=view.clientHeight;
+  // ?embed: size from the width only (5:4, the portfolio frame), so a phone's toolbar
+  // growing and shrinking while the page scrolls can never resize the bottle
+  const emb=document.documentElement.classList.contains('embed');
+  const w=view.clientWidth, h=emb? Math.round(w*0.8) : view.clientHeight;
+  if(emb){ if(w===placedW) return; placedW=w; renderer.domElement.style.height=h+'px'; }
   renderer.setSize(w,h,false); camera.aspect=w/h;
   const fitH = H*1.12/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2)));
   const fitW = (2.32*1.9/2)/(Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*camera.aspect);
