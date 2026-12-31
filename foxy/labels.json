@@ -14,18 +14,18 @@
    "card": "img/c14.webp"
   },
   {
-   "id": "06",
-   "name": "Hand-Lettered",
-   "full": "img/06.webp",
-   "thumb": "img/t06.webp",
-   "card": "img/c06.webp"
-  },
-  {
    "id": "smybs47a9",
    "name": "Pink Panel Ripening with Fancy Foxy",
    "full": "img/smybs47a9.jpg",
    "thumb": "img/tsmybs47a9.jpg",
    "card": "img/csmybs47a9.jpg"
+  },
+  {
+   "id": "06",
+   "name": "Hand-Lettered",
+   "full": "img/06.webp",
+   "thumb": "img/t06.webp",
+   "card": "img/c06.webp"
   },
   {
    "id": "02",
@@ -114,6 +114,6 @@
   }
  ],
  "removed": [],
- "rev": 15,
- "updated": "2026-12-31T16:35:59.776Z"
+ "rev": 16,
+ "updated": "2026-12-31T16:51:01.711Z"
 }
