@@ -21,6 +21,13 @@
    "card": "img/csmybs47a9.jpg"
   },
   {
+   "id": "smybt1fge",
+   "name": "Pink Panel Ripeing Fancy Foxy",
+   "full": "img/smybt1fge.jpg",
+   "thumb": "img/tsmybt1fge.jpg",
+   "card": "img/csmybt1fge.jpg"
+  },
+  {
    "id": "06",
    "name": "Hand-Lettered",
    "full": "img/06.webp",
@@ -114,6 +121,6 @@
   }
  ],
  "removed": [],
- "rev": 16,
- "updated": "2026-12-31T16:51:01.711Z"
+ "rev": 17,
+ "updated": "2026-12-31T16:55:24.462Z"
 }
