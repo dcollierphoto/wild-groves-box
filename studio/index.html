@@ -60,6 +60,10 @@ code{font:12.5px/1.3 ui-monospace,Menlo,monospace;background:#f3f1ec;padding:1px
 .tag.new{background:var(--accent);color:#fff} .tag.foil{background:#efe3c4;color:#7a5b16}
 .item .acts{display:flex;gap:4px;flex-wrap:wrap;justify-content:end;max-width:200px}
 @media (max-width:620px){ .item{grid-template-columns:minmax(0,1fr)} .item .acts{justify-content:start;max-width:none} .item img{width:100%} }
+.item .live{display:none;margin-top:6px;font-size:12.5px;color:var(--muted)}
+.item.going .live{display:block}
+.item .live .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:4px;max-width:220px}
+.item .live .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width 1s linear}
 .item.ghost{opacity:.35} .item.chosen{box-shadow:0 8px 22px rgba(0,0,0,.18)}
 
 .pub{position:sticky;bottom:0;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;box-shadow:0 -4px 16px rgba(0,0,0,.05)}
@@ -289,6 +293,24 @@ async function autoColor(src, say=true){
 $('#pColor').addEventListener('input',()=>{ color=$('#pColor').value; colorTouched=true; $('#colorNote').textContent='Your colour. Publish to use it.'; showColor(); updatePub(); });
 $('#colorAuto').onclick=()=>{ const L=work[0]; if(!L){ $('#colorNote').textContent='Add a label first.'; return; }
   colorTouched=false; autoColor(L.isNew ? URL.createObjectURL(L.blobs.card) : forBottle(L.card||L.full)); };
+// labels just published keep showing the picture from this computer until the live site has them (a minute or two)
+const goingLive={}; let liveTimer=null;
+function watchLive(){
+  if(liveTimer) return;
+  liveTimer=setInterval(async()=>{
+    const ids=Object.keys(goingLive); if(!ids.length){ clearInterval(liveTimer); liveTimer=null; return; }
+    for(const id of ids){
+      const g=goingLive[id];
+      const row=document.querySelector(`.item[data-id="${id}"]`);
+      const pct=Math.min(95,Math.round((Date.now()-g.t0)/1200));
+      if(row){ row.querySelector('.live .bar i').style.width=pct+'%'; }
+      if(Date.now()-g.lastTry<10000) continue; g.lastTry=Date.now();
+      const ok=await new Promise(r=>{ const im=new Image(); im.onload=()=>r(true); im.onerror=()=>r(false); im.src=forBottle(g.card)+'?v='+Date.now(); });
+      if(ok){ delete goingLive[id]; const r2=document.querySelector(`.item[data-id="${id}"]`);
+        if(r2){ r2.classList.remove('going'); const t=r2.querySelector('.tag.wait'); if(t){ t.textContent='Live'; t.classList.remove('wait'); t.classList.add('new'); } } }
+    }
+  },1000);
+}
 function resetWork(){
   color=origColor=(man.product&&man.product.color)||'#6f7d3c'; colorTouched=false;
   $('#colorNote').textContent='The colour of the product name and highlights on its pages.'; showColor();
@@ -409,24 +431,26 @@ function renderList(){
   if(!work.length){ list.innerHTML='<p class="note">No labels yet. Add one above.</p>'; return; }
   work.forEach((L,k)=>{
     const row=document.createElement('div'); row.className='item'+(L.isNew?' new':'');
-    const src = L.isNew ? URL.createObjectURL(L.blobs.card) : forBottle(L.card||L.full);
-    row.dataset.k=k;
-    row.innerHTML=`<img alt=""><div><input type="text" maxlength="40" aria-label="Label name"><input type="text" class="fileIn" maxlength="120" aria-label="Original file name" placeholder="Original file name" style="margin-top:4px;font-size:12.5px;padding:6px 10px;color:var(--muted)"><div class="tags"></div></div>
+    const g=goingLive[L.id];
+    const src = L.isNew ? URL.createObjectURL(L.blobs.card) : g ? g.cardUrl : forBottle(L.card||L.full);
+    row.dataset.k=k; row.dataset.id=L.id||''; if(g) row.classList.add('going');
+    row.innerHTML=`<img alt=""><div><input type="text" maxlength="40" aria-label="Label name"><input type="text" class="fileIn" maxlength="120" aria-label="Original file name" placeholder="Original file name" style="margin-top:4px;font-size:12.5px;padding:6px 10px;color:var(--muted)"><div class="tags"></div><div class="live">Going live on the site… usually 1 to 2 minutes.<div class="bar"><i></i></div></div></div>
       <div class="acts"><button class="btn small" data-a="up" title="Move up" aria-label="Move up">↑</button><button class="btn small" data-a="dn" title="Move down" aria-label="Move down">↓</button><button class="btn small" data-a="pv">Preview</button><button class="btn small danger" data-a="rm">Remove</button></div>`;
-    row.querySelector('img').src=src;
+    const pic=row.querySelector('img'); pic.onerror=()=>{ pic.onerror=null; pic.removeAttribute('src'); pic.alt='Picture loading'; }; pic.src=src;
     const inp=row.querySelector('input'); inp.value=L.name;
     inp.oninput=()=>{ L.name=cleanName(inp.value)||L.name; updatePub(); };
     const fin=row.querySelector('.fileIn'); fin.value=L.file||'';
     fin.oninput=()=>{ L.file=fin.value.replace(/[<>"`]/g,'').trim().slice(0,120); updatePub(); };
     const tags=row.querySelector('.tags');
     if(L.isNew) tags.insertAdjacentHTML('beforeend','<span class="tag new">New</span>');
+    if(g) tags.insertAdjacentHTML('beforeend','<span class="tag wait">Going live</span>');
     if(L.foil) tags.insertAdjacentHTML('beforeend','<span class="tag foil">Foil</span>');
     if(L.hidden) tags.insertAdjacentHTML('beforeend','<span class="tag">Hidden on the site</span>');
     if(k===0) tags.insertAdjacentHTML('beforeend','<span class="tag">Shown first</span>');
     row.querySelector('[data-a=up]').disabled=k===0; row.querySelector('[data-a=dn]').disabled=k===work.length-1;
     row.querySelector('[data-a=up]').onclick=()=>{ [work[k-1],work[k]]=[work[k],work[k-1]]; renderList(); updatePub(); };
     row.querySelector('[data-a=dn]').onclick=()=>{ [work[k+1],work[k]]=[work[k],work[k+1]]; renderList(); updatePub(); };
-    row.querySelector('[data-a=pv]').onclick=()=>sendPreview({name:L.name, full:L.isNew?L.full:forBottle(L.full), thumb:L.isNew?L.thumb:forBottle(L.thumb), foil:L.foil?(L.isNew?L.foil:forBottle(L.foil)):null});
+    row.querySelector('[data-a=pv]').onclick=()=>g?sendPreview({name:L.name, full:g.full, thumb:g.thumb, foil:g.foil}):sendPreview({name:L.name, full:L.isNew?L.full:forBottle(L.full), thumb:L.isNew?L.thumb:forBottle(L.thumb), foil:L.foil?(L.isNew?L.foil:forBottle(L.foil)):null});
     row.querySelector('[data-a=rm]').onclick=()=>{
       if(row.dataset.confirm!=='1'){ row.dataset.confirm='1'; const b=row.querySelector('[data-a=rm]'); b.textContent='Tap again to remove'; setTimeout(()=>{ if(b.isConnected){ row.dataset.confirm=''; b.textContent='Remove'; } },3000); return; }
       work.splice(k,1); if(!L.isNew) removed.push(L.id); renderList(); updatePub(); };
@@ -515,6 +539,9 @@ $('#publish').onclick=async()=>{
       what=`Studio: new product ${newProd.name}`;
     }else what=`Studio: ${folder} labels (${changes().join(', ')})`;
     await commit(files, what);
+    for(const L of work) if(L.isNew){ const b=L.blobs; goingLive[L.id]={t0:Date.now(), lastTry:Date.now(), card:`img/c${L.id}.jpg`,
+      cardUrl:URL.createObjectURL(b.card), full:L.full, thumb:L.thumb, foil:L.foil||null}; }
+    watchLive();
     const link=new URL(`../${folder}/`, location.href).href;
     $('#pubMsg').innerHTML='<div class="msg good">Published. The site updates in about a minute or two. <a target="_blank" rel="noopener"></a></div>';
     const a=$('#pubMsg a'); a.href=link; a.textContent='Open the live page';
