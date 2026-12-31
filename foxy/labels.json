@@ -7,18 +7,40 @@
  },
  "labels": [
   {
-   "id": "01",
-   "name": "Painted Fox",
-   "full": "img/01.webp",
-   "thumb": "img/t01.webp",
-   "card": "img/c01.webp"
-  },
-  {
    "id": "14",
    "name": "Pink Panel Ripening",
    "full": "img/14.webp",
    "thumb": "img/t14.webp",
    "card": "img/c14.webp"
+  },
+  {
+   "id": "06",
+   "name": "Hand-Lettered",
+   "full": "img/06.webp",
+   "thumb": "img/t06.webp",
+   "card": "img/c06.webp"
+  },
+  {
+   "id": "smybs47a9",
+   "name": "Pink Panel Ripening with Fancy Foxy",
+   "file": "WildGroves_FOXY_2026_Label_Fancy_Foxy_Pink_Olives2.png",
+   "full": "img/smybs47a9.jpg",
+   "thumb": "img/tsmybs47a9.jpg",
+   "card": "img/csmybs47a9.jpg"
+  },
+  {
+   "id": "02",
+   "name": "Harvest Branch",
+   "full": "img/02.webp",
+   "thumb": "img/t02.webp",
+   "card": "img/c02.webp"
+  },
+  {
+   "id": "01",
+   "name": "Painted Fox",
+   "full": "img/01.webp",
+   "thumb": "img/t01.webp",
+   "card": "img/c01.webp"
   },
   {
    "id": "13",
@@ -63,13 +85,6 @@
    "card": "img/c05.webp"
   },
   {
-   "id": "06",
-   "name": "Hand-Lettered",
-   "full": "img/06.webp",
-   "thumb": "img/t06.webp",
-   "card": "img/c06.webp"
-  },
-  {
    "id": "07",
    "name": "Golden",
    "full": "img/07.webp",
@@ -82,13 +97,6 @@
    "full": "img/04.webp",
    "thumb": "img/t04.webp",
    "card": "img/c04.webp"
-  },
-  {
-   "id": "02",
-   "name": "Harvest Branch",
-   "full": "img/02.webp",
-   "thumb": "img/t02.webp",
-   "card": "img/c02.webp"
   },
   {
    "id": "09",
@@ -107,6 +115,6 @@
   }
  ],
  "removed": [],
- "rev": 13,
- "updated": "2026-10-26T20:23:58.230Z"
+ "rev": 14,
+ "updated": "2026-12-31T16:30:42.309Z"
 }
