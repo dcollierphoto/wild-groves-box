@@ -14,13 +14,6 @@
    "card": "img/c14.webp"
   },
   {
-   "id": "smybs47a9",
-   "name": "Pink Panel Ripening with Fancy Foxy",
-   "full": "img/smybs47a9.jpg",
-   "thumb": "img/tsmybs47a9.jpg",
-   "card": "img/csmybs47a9.jpg"
-  },
-  {
    "id": "smybt1fge",
    "name": "Pink Panel Ripeing Fancy Foxy",
    "full": "img/smybt1fge.jpg",
@@ -120,7 +113,9 @@
    "card": "img/c10.webp"
   }
  ],
- "removed": [],
- "rev": 17,
- "updated": "2026-12-31T16:55:24.462Z"
+ "removed": [
+  "smybs47a9"
+ ],
+ "rev": 18,
+ "updated": "2026-12-31T17:07:11.436Z"
 }
