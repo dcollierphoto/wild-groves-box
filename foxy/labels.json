@@ -15,7 +15,7 @@
   },
   {
    "id": "smybt1fge",
-   "name": "Pink Panel Ripeing Fancy Foxy",
+   "name": "Pink Panel Ripening Fancy Foxy",
    "full": "img/smybt1fge.jpg",
    "thumb": "img/tsmybt1fge.jpg",
    "card": "img/csmybt1fge.jpg"
@@ -111,11 +111,25 @@
    "full": "img/10.webp",
    "thumb": "img/t10.webp",
    "card": "img/c10.webp"
+  },
+  {
+   "id": "smybz2b4m",
+   "name": "Pink Panel Ripening Fancy Foxy 2",
+   "full": "img/smybz2b4m.jpg",
+   "thumb": "img/tsmybz2b4m.jpg",
+   "card": "img/csmybz2b4m.jpg"
+  },
+  {
+   "id": "smybz2o1o",
+   "name": "Pink Panel Ripening Fancy Foxy3",
+   "full": "img/smybz2o1o.jpg",
+   "thumb": "img/tsmybz2o1o.jpg",
+   "card": "img/csmybz2o1o.jpg"
   }
  ],
  "removed": [
   "smybs47a9"
  ],
- "rev": 18,
- "updated": "2026-12-31T17:07:11.436Z"
+ "rev": 19,
+ "updated": "2026-12-31T19:44:18.285Z"
 }
